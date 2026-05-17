@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Newspaper</title></head>
+<body>
+    <h1>Latest News</h1>
+    {% if news_list %}
+        <ul>
+        {% for item in news_list %}
+            <li>
+                <strong>{{ item.title }}</strong> ({{ item.category }})<br>
+                {{ item.content|truncatewords:30 }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No news available. (Cache empty)</p>
+    {% endif %}
+</body>
+</html>
