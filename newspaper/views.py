@@ -6,7 +6,10 @@ from django.shortcuts import render
 
 # Homepage view – READ from Redis (Server 02), never touches PostgreSQL
 def homepage(request):
-    r = redis.Redis(host=settings.REDIS_HOST, port=settings.REDIS_PORT, db=0)
+    r = redis.Redis(host=settings.REDIS_HOST,
+                     port=settings.REDIS_PORT,
+                     password=settings.REDIS_PASSWORD,
+                     db=0)
     cached_news = r.get('homepage_news')
     news_list = []
     if cached_news:
